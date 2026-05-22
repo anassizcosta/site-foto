@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotogram</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Rye&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <div id="countdown" class="countdown-display"></div>
+
+    <div class="container">
+        <h1>FOTOGRAM</h1>
+        <h2>Tire sua selfie 📸</h2>
+
+        <video id="camera" autoplay playsinline></video>
+    </div>
+
+    <div class="botoes">
+
+        <button onclick="capturarPhoto('normal')">Normal</button>
+
+        <button onclick="capturarPhoto('cinza')">Cinza</button>
+
+        <button onclick="capturarPhoto('antiga')">Antiga</button>
+
+        <button onclick="capturarPhoto('desfoque')">Desfoque</button>
+
+        <button onclick="capturarPhoto('brilho')">Brilho</button>
+
+        <button onclick="capturarPhoto('saturacao')">Saturação</button>
+
+        <button onclick="capturarPhoto('oculos')">😎 Óculos</button>
+
+        <button onclick="capturarPhoto('bigode')">👨 Bigode</button>
+
+        <button onclick="capturarPhoto('chapeu')">🎩 Chapéu</button>
+
+        <button onclick="capturarPhoto('cachorro')">🐶 Cachorro</button>
+
+        <button onclick="capturarPhoto('coelho')">🐰 Coelho</button>
+
+        <button onclick="capturarPhoto('policial')">👮 Policial</button>
+
+    </div>
+
+    <div class="painel-tirinha">
+        <button onclick="tirarSequenciaComTimer()">
+            🎞️ Tirar Tirinha
+        </button>
+    </div>
+
+    <div id="photos" class="photos"></div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>    
+    <script defer src="index.js"></script>
+
+</body>
+</html>

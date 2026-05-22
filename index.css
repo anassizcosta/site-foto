@@ -1,0 +1,260 @@
+/* ==========================================================================
+   1. AMBIENTE DA CABINE RETRÔ & FUNDO COM ELEMENTOS ESTAMPADOS
+   ========================================================================== */
+body {
+    font-family: 'Courier Prime', monospace;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    color: #e6ddc5;
+
+    /* Mistura de ícones fotográficos antigos com as listras da cortina de veludo */
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%233a050a' stroke-width='1.5'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 24 24' fill='none' stroke='%23340408' stroke-width='1.5'%3E%3Crect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18'/%3E%3Cline x1='7' y1='2' x2='7' y2='22'/%3E%3Cline x1='17' y1='2' x2='17' y2='22'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cline x1='2' y1='7' x2='7' y2='7'/%3E%3Cline x1='2' y1='17' x2='7' y2='17'/%3E%3Cline x1='17' y1='17' x2='22' y2='17'/%3E%3Cline x1='17' y1='7' x2='22' y2='7'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(90deg, #6b0f1a, #6b0f1a 40px, #4a0a11 40px, #4a0a11 80px);
+    background-position: 40px 80px, 150px 250px, 0 0;
+    background-size: 300px 300px, 250px 250px, auto;
+    background-repeat: repeat, repeat, repeat;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #1a1a1a;
+    padding: 25px 30px 40px 30px;
+    border: 15px solid #3d2314; /* Moldura de madeira */
+    border-radius: 20px 20px 0 0;
+    box-shadow: inset 0 0 50px #000, 0 15px 35px rgba(0,0,0,0.8);
+}
+
+h1 {
+    font-family: 'Rye', serif;
+    font-size: 3.5em;
+    margin: 0 0 10px 0;
+    color: #ffcc00;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px #8a6d00, 0 0 20px #ffaa00, 0 0 40px #ff0000;
+}
+
+#status-ia {
+    font-weight: normal;
+    margin-top: 0;
+    font-size: 1.2em;
+    color: #ffcc00;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+/* Posicionamento absoluto do filtro AR sobre a câmera */
+.video-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+video {
+    width: 100%;
+    transform: scale(-1, 1); /* Espelhamento */
+    border: 8px solid #000;
+    border-radius: 15px;
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.2), 0 5px 15px rgba(0,0,0,0.9);
+    background-color: #222;
+    display: block;
+}
+
+#overlay {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    pointer-events: none;
+    transform: scale(-1, 1); /* Espelhado igual à webcam */
+    border-radius: 10px;
+}
+
+
+/* ==========================================================================
+   2. PAINÉIS DE CONTROLE E BOTÕES MECÂNICOS
+   ========================================================================== */
+.botoes, .painel-tirinha {
+    display: flex;
+    flex-flow: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+    width: 620px;
+    background: #8c9296; /* Painel de metal cinza */
+    padding: 25px 10px 10px 10px;
+    border: 5px solid #5a5f63;
+    border-top: none;
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.4);
+    gap: 15px;
+}
+
+.painel-tirinha {
+    border-radius: 0 0 15px 15px;
+    padding: 10px 10px 25px 10px;
+}
+
+.painel-ar {
+    border-radius: 15px 15px 0 0;
+    margin-top: 20px !important;
+    padding-bottom: 15px !important;
+}
+
+.painel-ar h3 {
+    width: 100%;
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button {
+    margin-top: 10px;
+    margin-left: 10px;
+    width: 150px;
+    height: 60px;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    background-color: #b81d1d; /* Vermelho Arcade */
+    color: #ffd7d7;
+    border-radius: 6px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 0 #6e0000, 0 10px 10px rgba(0,0,0,0.5);
+    transition: all 0.1s ease-in-out;
+}
+
+button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #6e0000, 0 4px 5px rgba(0,0,0,0.5);
+}
+
+.btn-sequencia {
+    width: 80%;
+    background-color: #1c7a36;
+    box-shadow: 0 6px 0 #0f471e;
+    color: white;
+}
+
+.btn-ar {
+    background-color: #4f5457;
+    box-shadow: 0 6px 0 #2c2f30;
+    font-size: 12px;
+    height: 50px;
+}
+
+.btn-ar.active {
+    background-color: #ffcc00;
+    box-shadow: 0 6px 0 #b89500;
+    color: #222;
+}
+
+
+/* ==========================================================================
+   3. EFEITOS (RELOGIO E FLASH)
+   ========================================================================== */
+.countdown-display {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 180px;
+    font-weight: bold;
+    color: #ffcc00;
+    text-shadow: 0 0 40px #ff0000, 0 0 10px #000;
+    z-index: 100;
+    pointer-events: none;
+    font-family: 'Rye', serif;
+}
+
+.flash-efeito {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: white;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    animation: flashAnim 0.3s ease-out;
+}
+@keyframes flashAnim {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+
+/* ==========================================================================
+   4. CALHA E IMPRESSÃO DAS FOTOS DE BOLSO (TAMANHO AJUSTADO)
+   ========================================================================== */
+.photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 40px 20px;
+    background: rgba(0, 0, 0, 0.6);
+    border-top: 10px solid #222;
+    box-shadow: inset 0 20px 20px -10px #000;
+    min-height: 250px;
+    margin-top: 30px;
+}
+
+/* Fotos Individuais (Formato Mini Polaroid Controlada) */
+.photos > canvas {
+    width: 180px !important; 
+    height: auto;
+    margin: 10px 0 0 15px !important;
+    background-color: #f4f0e6; /* Papel envelhecido */
+    padding: 10px 10px 45px 10px; /* Borda inferior de assinatura */
+    border-radius: 2px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.7);
+    filter: sepia(0.15) contrast(1.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.photos > canvas:hover {
+    transform: scale(1.1) rotate(3deg);
+    z-index: 10;
+}
+
+/* Fita de Tirinha Contínua Vertical */
+.tirinha-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f4f0e6;
+    padding: 15px 15px 45px 15px;
+    box-shadow: 5px 10px 25px rgba(0,0,0,0.8);
+    border-radius: 2px;
+    gap: 12px;
+    max-width: 190px;
+    height: fit-content;
+    animation: quedaTirinha 0.6s ease-out;
+    transition: transform 0.3s ease;
+}
+
+@keyframes quedaTirinha {
+    0% { transform: translateY(-50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.tirinha-strip canvas {
+    width: 160px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 5px solid #fff;
+    border-radius: 0px !important;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+.tirinha-strip:hover {
+    transform: scale(1.05) rotate(-2deg);
+    z-index: 20;
+}
